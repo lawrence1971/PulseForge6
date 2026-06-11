@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#08111f" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="PulseForge" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="PulseForge" />
+    <title>PulseForge</title>
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="apple-touch-icon" href="./assets/icon-192.png" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="screen screen-active" data-screen="today">
+        <header class="hero">
+          <img class="hero-art" src="./assets/app-energy.png" alt="" />
+          <div class="hero-shade"></div>
+          <div class="hero-top">
+            <div>
+              <p class="eyebrow">Today</p>
+              <h1>PulseForge</h1>
+            </div>
+            <button class="icon-button" data-action="openQuickLog" aria-label="Add log entry">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+          </div>
+          <div class="hero-metrics">
+            <div class="ring" style="--pct: 74; --ring: #49e38b">
+              <span>74%</span>
+              <small>Calories</small>
+            </div>
+            <div class="ring" style="--pct: 104; --ring: #42b7ff">
+              <span>104%</span>
+              <small>Carbs</small>
+            </div>
+            <div class="ring" style="--pct: 77; --ring: #ffca54">
+              <span>77%</span>
+              <small>Protein</small>
+            </div>
+          </div>
+        </header>
+
+        <section class="section-stack">
+          <div class="status-strip">
+            <div>
+              <small>Weight</small>
+              <strong id="weightValue">182.2 lb</strong>
+            </div>
+            <div>
+              <small>Workout</small>
+              <strong id="workoutValue">Push</strong>
+            </div>
+            <div>
+              <small>Streak</small>
+              <strong id="streakValue">2 days</strong>
+            </div>
+          </div>
+
+          <article class="install-card" id="installCard">
+            <div>
+              <strong>Standalone app ready</strong>
+              <small id="storageStatus">Saved locally on this device</small>
+            </div>
+            <button class="install-button" id="installButton" type="button">Install</button>
+          </article>
+
+          <article class="panel accent-panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Next Session</p>
+                <h2 id="sessionTitle">Push + Core</h2>
+              </div>
+              <span class="pill">6 moves</span>
+            </div>
+            <div class="movement-list" id="todayMoves"></div>
+          </article>
+
+          <article class="panel">
+            <div class="panel-heading">
+              <div>
+                <p class="eyebrow">Nutrition</p>
+                <h2>Goal Totals</h2>
+              </div>
+              <span class="pill hot">uncapped</span>
+            </div>
+            <div class="macro-grid" id="macroGrid"></div>
+          </article>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="log">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Daily Log</p>
+            <h1>Fast Entry</h1>
+          </div>
+          <button class="icon-button dark" data-action="openQuickLog" aria-label="Add log entry">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </button>
+        </header>
+
+        <section class="segmented" aria-label="Log type">
+          <button class="segment segment-active" data-log-mode="workout">Workout</button>
+          <button class="segment" data-log-mode="meal">Meal</button>
+          <button class="segment" data-log-mode="body">Body</button>
+        </section>
+
+        <form class="entry-form panel" id="entryForm">
+          <div class="date-card">
+            <label>
+              <span>Logging Date</span>
+              <input id="entryDate" type="date" />
+            </label>
+            <strong id="entryWeekday">Today</strong>
+          </div>
+
+          <div class="quick-dates" aria-label="Quick date choices">
+            <button type="button" data-date-shift="-1">Yesterday</button>
+            <button type="button" data-date-shift="0">Today</button>
+            <button type="button" data-date-shift="1">Tomorrow</button>
+          </div>
+
+          <label>
+            <span id="entryNameLabel">Exercise</span>
+            <input id="entryName" list="entryOptions" type="text" autocomplete="off" />
+            <datalist id="entryOptions"></datalist>
+          </label>
+
+          <div class="field-row workout-fields">
+            <label>
+              <span>Sets</span>
+              <select id="setsSelect"></select>
+            </label>
+            <label>
+              <span>Reps / Time</span>
+              <select id="repsSelect"></select>
+            </label>
+          </div>
+
+          <label class="workout-fields">
+            <span>Completion</span>
+            <select id="completionSelect">
+              <option>Full</option>
+              <option>Partial</option>
+              <option>Skipped</option>
+              <option>Rest</option>
+            </select>
+          </label>
+
+          <div class="field-row meal-fields hidden">
+            <label>
+              <span>Calories</span>
+              <input id="caloriesInput" type="number" inputmode="numeric" value="420" />
+            </label>
+            <label>
+              <span>Protein</span>
+              <input id="proteinInput" type="number" inputmode="numeric" value="23" />
+            </label>
+          </div>
+
+          <div class="field-row meal-fields hidden">
+            <label>
+              <span>Carbs</span>
+              <input id="carbsInput" type="number" inputmode="numeric" value="54" />
+            </label>
+            <label>
+              <span>Fat</span>
+              <input id="fatInput" type="number" inputmode="numeric" value="11" />
+            </label>
+          </div>
+
+          <div class="field-row body-fields hidden">
+            <label>
+              <span>Weight</span>
+              <input id="bodyWeightInput" type="number" inputmode="decimal" value="182.2" />
+            </label>
+            <label>
+              <span>Waist</span>
+              <input id="waistInput" type="number" inputmode="decimal" value="38" />
+            </label>
+          </div>
+
+          <button class="primary-action" type="submit">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+            Save Entry
+          </button>
+        </form>
+
+        <section class="timeline-header">
+          <div>
+            <p class="eyebrow">Saved Today</p>
+            <h2>Activity Log</h2>
+          </div>
+          <span class="badge" id="entryCount">0 entries</span>
+        </section>
+
+        <section class="timeline" id="timeline"></section>
+
+        <section class="local-tools">
+          <button class="secondary-action" id="exportButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
+            Export Local Data
+          </button>
+          <button class="secondary-action danger" id="clearButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 14h10l1-14M9 7V4h6v3"/></svg>
+            Clear Device Data
+          </button>
+        </section>
+      </section>
+
+      <section class="screen" data-screen="progress">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Progress</p>
+            <h1>Performance</h1>
+          </div>
+        </header>
+
+        <section class="score-band">
+          <div class="score-card">
+            <small>Completion</small>
+            <strong>82%</strong>
+            <span class="mini-bars"><i style="height:44%"></i><i style="height:66%"></i><i style="height:82%"></i><i style="height:72%"></i></span>
+          </div>
+          <div class="score-card green-card">
+            <small>Goal Pace</small>
+            <strong>+1.8 lb</strong>
+            <span class="mini-bars"><i style="height:28%"></i><i style="height:39%"></i><i style="height:54%"></i><i style="height:62%"></i></span>
+          </div>
+        </section>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Macros</p>
+              <h2>Percentage of Goal</h2>
+            </div>
+          </div>
+          <div id="progressRows" class="progress-rows"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Body</p>
+              <h2>Measurements</h2>
+            </div>
+          </div>
+          <div class="measure-grid">
+            <div><small>Chest</small><strong>41.0</strong><span>in</span></div>
+            <div><small>Arms</small><strong>13.75</strong><span>in</span></div>
+            <div><small>Waist</small><strong>38.0</strong><span>in</span></div>
+            <div><small>Legs</small><strong>20.0</strong><span>in</span></div>
+          </div>
+        </article>
+      </section>
+
+      <section class="screen" data-screen="plan">
+        <header class="top-bar">
+          <div>
+            <p class="eyebrow">Plan</p>
+            <h1>Workout Split</h1>
+          </div>
+        </header>
+        <section class="plan-list" id="planList"></section>
+      </section>
+    </main>
+
+    <nav class="tab-bar" aria-label="Main navigation">
+      <button class="tab-active" data-tab="today" aria-label="Today">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7v8a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Today</span>
+      </button>
+      <button data-tab="log" aria-label="Log">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        <span>Log</span>
+      </button>
+      <button data-tab="progress" aria-label="Progress">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5M4 19h16M8 16v-5M13 16V8M18 16v-8"/></svg>
+        <span>Progress</span>
+      </button>
+      <button data-tab="plan" aria-label="Plan">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10M7 20h10M6 8h12v8H6z"/></svg>
+        <span>Plan</span>
+      </button>
+    </nav>
+
+    <script src="./app.js"></script>
+  </body>
+</html>

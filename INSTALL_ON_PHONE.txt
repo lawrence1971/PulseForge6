@@ -1,0 +1,28 @@
+PulseForge is now an installable offline mobile app package.
+
+What is stored locally:
+- Workout, meal, and body entries are saved in the phone browser/app storage.
+- Each entry includes the logging date you selected.
+- The app shell, images, styles, and scripts are cached on the phone after install.
+- No server or spreadsheet is required after installation.
+
+Important phone requirement:
+- iPhone and Android only allow true home-screen standalone/offline app behavior when the app is opened from a secure web address (HTTPS) or packaged as a native app.
+- Opening index.html directly as a file can show the app, but it will not activate the full install/offline service-worker behavior.
+
+Android install:
+1. Put the workout-mobile-app folder on an HTTPS static host.
+2. Open the hosted app in Chrome on Android.
+3. Tap Install when prompted, or use the browser menu and choose Add to Home screen / Install app.
+4. After the first load, the app and your logs are stored locally on the phone.
+
+iPhone install:
+1. Put the workout-mobile-app folder on an HTTPS static host.
+2. Open the hosted app in Safari on iPhone.
+3. Tap Share, then Add to Home Screen.
+4. Launch PulseForge from the home-screen icon.
+
+For a true APK/IPA:
+- Android APK requires Android Studio/Gradle or a build service.
+- iPhone IPA requires Apple developer tooling/signing.
+- This package is ready to wrap into Capacitor, Cordova, or a native WebView app if those tools are available.
